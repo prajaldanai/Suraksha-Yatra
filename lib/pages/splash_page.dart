@@ -1,7 +1,29 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:suraksha_yatra/pages/onboarding_page.dart';
 
-class SplashPage extends StatelessWidget {
+class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
+
+  @override
+  State<SplashPage> createState() => _SplashPageState();
+}
+
+class _SplashPageState extends State<SplashPage> {
+  @override
+  void initState() {
+    super.initState();
+
+    Future.delayed(Duration(seconds: 3), () {
+      if (!mounted) return;
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => OnboardingPage(),
+        ),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
