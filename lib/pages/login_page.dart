@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:suraksha_yatra/pages/signup_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -230,7 +231,14 @@ class _LoginPageState extends State<LoginPage> {
 
                     Center(
                       child: TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => SignupPage(),
+                            ),
+                          );
+                        },
                         child: Text(
                           "New to Suraksha Yatra?  Create account",
                           style: TextStyle(
