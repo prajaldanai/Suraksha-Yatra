@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:suraksha_yatra/pages/onboarding_page1.dart';
 import 'package:suraksha_yatra/pages/onboarding_page2.dart';
+import 'package:suraksha_yatra/pages/onboarding_page3.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -64,6 +65,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           children: [
                             OnboardingPage1(),
                             OnboardingPage2(),
+                            OnboardingPage3(),
                           ],
                         ),
                       ),
@@ -115,7 +117,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           height: 50,
                           child: ElevatedButton(
                             onPressed: () {
-                              if (currentPage == 0) {
+                              if (currentPage < 2) {
                                 pageController.nextPage(
                                   duration: Duration(milliseconds: 300),
                                   curve: Curves.easeInOut,
@@ -130,7 +132,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                               ),
                             ),
                             child: Text(
-                              "Next",
+                              currentPage == 2 ? "Get started" : "Next",
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
