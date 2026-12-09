@@ -1,13 +1,27 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:suraksha_yatra/pages/onboarding_page1.dart';
+import 'package:suraksha_yatra/pages/onboarding_page2.dart';
 
-class OnboardingPage extends StatelessWidget {
+class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final smallGap = SizedBox(height: 12);
-    final bigGap = SizedBox(height: 24);
+  State<OnboardingPage> createState() => _OnboardingPageState();
+}
 
+class _OnboardingPageState extends State<OnboardingPage> {
+  final PageController pageController = PageController();
+
+  int currentPage = 0;
+
+  @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[50],
       body: SafeArea(
@@ -40,44 +54,17 @@ class OnboardingPage extends StatelessWidget {
                   child: Column(
                     children: [
                       Expanded(
-                        child: Center(
-                          child: SingleChildScrollView(
-                            padding: EdgeInsets.symmetric(horizontal: 24),
-                            child: Column(
-                              children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(20),
-                                  child: Image.asset(
-                                    "assets/images/onboarding_report.png",
-                                    width: double.infinity,
-                                  ),
-                                ),
-
-                                bigGap,
-
-                                Text(
-                                  "Report road incidents",
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 28,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.black87,
-                                  ),
-                                ),
-
-                                smallGap,
-
-                                Text(
-                                  "Report landslides, blocked roads and travel hazards.",
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.grey[700],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                        child: PageView(
+                          controller: pageController,
+                          onPageChanged: (index) {
+                            setState(() {
+                              currentPage = index;
+                            });
+                          },
+                          children: [
+                            OnboardingPage1(),
+                            OnboardingPage2(),
+                          ],
                         ),
                       ),
 
@@ -85,29 +72,35 @@ class OnboardingPage extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Container(
-                            width: 24,
+                            width: currentPage == 0 ? 24 : 8,
                             height: 8,
                             decoration: BoxDecoration(
-                              color: Colors.teal[700],
+                              color: currentPage == 0
+                                  ? Colors.teal[700]
+                                  : Colors.grey,
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),
                           SizedBox(width: 8),
                           Container(
-                            width: 8,
+                            width: currentPage == 1 ? 24 : 8,
                             height: 8,
                             decoration: BoxDecoration(
-                              color: Colors.grey,
-                              shape: BoxShape.circle,
+                              color: currentPage == 1
+                                  ? Colors.teal[700]
+                                  : Colors.grey,
+                              borderRadius: BorderRadius.circular(4),
                             ),
                           ),
                           SizedBox(width: 8),
                           Container(
-                            width: 8,
+                            width: currentPage == 2 ? 24 : 8,
                             height: 8,
                             decoration: BoxDecoration(
-                              color: Colors.grey,
-                              shape: BoxShape.circle,
+                              color: currentPage == 2
+                                  ? Colors.teal[700]
+                                  : Colors.grey,
+                              borderRadius: BorderRadius.circular(4),
                             ),
                           ),
                         ],
@@ -121,7 +114,14 @@ class OnboardingPage extends StatelessWidget {
                           width: double.infinity,
                           height: 50,
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              if (currentPage == 0) {
+                                pageController.nextPage(
+                                  duration: Duration(milliseconds: 300),
+                                  curve: Curves.easeInOut,
+                                );
+                              }
+                            },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.teal[700],
                               foregroundColor: Colors.white,
