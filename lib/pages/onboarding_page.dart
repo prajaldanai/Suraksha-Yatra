@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:suraksha_yatra/pages/login_page.dart';
 import 'package:suraksha_yatra/pages/onboarding_page1.dart';
 import 'package:suraksha_yatra/pages/onboarding_page2.dart';
 import 'package:suraksha_yatra/pages/onboarding_page3.dart';
@@ -34,7 +35,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 Padding(
                   padding: EdgeInsets.all(8),
                   child: TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => LoginPage(),
+                        ),
+                      );
+                    },
                     child: Text(
                       "Skip",
                       style: TextStyle(
@@ -121,6 +129,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
                                 pageController.nextPage(
                                   duration: Duration(milliseconds: 300),
                                   curve: Curves.easeInOut,
+                                );
+                              } else {
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => LoginPage(),
+                                  ),
                                 );
                               }
                             },
