@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:suraksha_yatra/pages/dashboard_page.dart';
 import 'package:suraksha_yatra/pages/signup_page.dart';
 import 'package:suraksha_yatra/widgets/my_button_widget.dart';
-import 'package:suraksha_yatra/widgets/my_link_widget.dart';
 import 'package:suraksha_yatra/widgets/my_textformfield_widget.dart';
 
 class LoginPage extends StatefulWidget {
@@ -15,7 +14,7 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-
+  // hide password
   bool hidePassword = true;
 
   @override
@@ -80,10 +79,7 @@ class _LoginPageState extends State<LoginPage> {
                   Text(
                     "Sign in to view and share road updates",
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey[700],
-                    ),
+                    style: TextStyle(fontSize: 14, color: Colors.grey[700]),
                   ),
 
                   bigGap,
@@ -109,6 +105,7 @@ class _LoginPageState extends State<LoginPage> {
                         color: Colors.grey[600],
                       ),
                       onPressed: () {
+                        //hide password of the login page
                         setState(() {
                           hidePassword = !hidePassword;
                         });
@@ -153,17 +150,33 @@ class _LoginPageState extends State<LoginPage> {
 
                   smallGap,
 
-                  MyLinkWidget(
-                    text: "New to Suraksha Yatra?",
-                    buttonText: "Create account",
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => SignupPage(),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        "New to Suraksha Yatra?",
+                        style: TextStyle(fontSize: 13, color: Colors.grey[700]),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => SignupPage(),
+                            ),
+                          );
+                        },
+                        child: Text(
+                          "Create account",
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.teal[700],
+                          ),
                         ),
-                      );
-                    },
+                      ),
+                    ],
                   ),
                 ],
               ),

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:suraksha_yatra/widgets/my_button_widget.dart';
-import 'package:suraksha_yatra/widgets/my_link_widget.dart';
 import 'package:suraksha_yatra/widgets/my_textformfield_widget.dart';
 
 class SignupPage extends StatefulWidget {
@@ -164,12 +163,31 @@ class _SignupPageState extends State<SignupPage> {
 
                         smallGap,
 
-                        MyLinkWidget(
-                          text: "Already registered?",
-                          buttonText: "Sign in",
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              "Already registered?",
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Colors.grey[700],
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pop(context);
+                              },
+                              child: Text(
+                                "Sign in",
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.teal[700],
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),

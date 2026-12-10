@@ -6,6 +6,7 @@ class OnboardingPage1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // my onbarding widget
     return MyOnboardingWidget(
       imagePath: "assets/images/onboarding_report.png",
       title: "Report road incidents",

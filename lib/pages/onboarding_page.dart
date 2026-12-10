@@ -4,7 +4,6 @@ import 'package:suraksha_yatra/pages/onboarding_page1.dart';
 import 'package:suraksha_yatra/pages/onboarding_page2.dart';
 import 'package:suraksha_yatra/pages/onboarding_page3.dart';
 import 'package:suraksha_yatra/widgets/my_button_widget.dart';
-import 'package:suraksha_yatra/widgets/my_dot_widget.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -14,8 +13,9 @@ class OnboardingPage extends StatefulWidget {
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
-  final PageController pageController = PageController();
+  //final controller
 
+  final PageController pageController = PageController();
   int currentPage = 0;
 
   @override
@@ -40,9 +40,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     onPressed: () {
                       Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(
-                          builder: (context) => LoginPage(),
-                        ),
+                        MaterialPageRoute(builder: (context) => LoginPage()),
                       );
                     },
                     child: Text(
@@ -83,11 +81,38 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          MyDotWidget(isActive: currentPage == 0),
+                          Container(
+                            width: currentPage == 0 ? 24 : 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: currentPage == 0
+                                  ? Colors.teal[700]
+                                  : Colors.grey,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
                           SizedBox(width: 8),
-                          MyDotWidget(isActive: currentPage == 1),
+                          Container(
+                            width: currentPage == 1 ? 24 : 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: currentPage == 1
+                                  ? Colors.teal[700]
+                                  : Colors.grey,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
                           SizedBox(width: 8),
-                          MyDotWidget(isActive: currentPage == 2),
+                          Container(
+                            width: currentPage == 2 ? 24 : 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: currentPage == 2
+                                  ? Colors.teal[700]
+                                  : Colors.grey,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
                         ],
                       ),
 
