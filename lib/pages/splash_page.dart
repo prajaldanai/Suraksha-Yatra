@@ -13,7 +13,7 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     super.initState();
     
-// delay
+
     Future.delayed(Duration(seconds: 3), () {
       if (!mounted) return;
 
