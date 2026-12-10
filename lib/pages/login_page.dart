@@ -1,0 +1,176 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:suraksha_yatra/pages/dashboard_page.dart';
+import 'package:suraksha_yatra/pages/signup_page.dart';
+import 'package:suraksha_yatra/widgets/my_button_widget.dart';
+import 'package:suraksha_yatra/widgets/my_link_widget.dart';
+import 'package:suraksha_yatra/widgets/my_textformfield_widget.dart';
+
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
+  bool hidePassword = true;
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final smallGap = SizedBox(height: 8);
+    final mediumGap = SizedBox(height: 16);
+    final bigGap = SizedBox(height: 24);
+
+    return Scaffold(
+      backgroundColor: Colors.grey[50],
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 450),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 83,
+                      height: 83,
+                      decoration: BoxDecoration(
+                        color: Colors.teal[50],
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: Text(
+                          "SY",
+                          style: TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.teal[800],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  bigGap,
+
+                  Text(
+                    "Welcome back",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                    ),
+                  ),
+
+                  smallGap,
+
+                  Text(
+                    "Sign in to view and share road updates",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.grey[700],
+                    ),
+                  ),
+
+                  bigGap,
+
+                  MyTextFormFieldWidget(
+                    controller: emailController,
+                    labelText: "Email address",
+                    hintText: "Enter your email",
+                    keyboardType: TextInputType.emailAddress,
+                  ),
+
+                  mediumGap,
+
+                  MyTextFormFieldWidget(
+                    controller: passwordController,
+                    labelText: "Password",
+                    hintText: "Enter your password",
+                    keyboardType: TextInputType.visiblePassword,
+                    isObscure: hidePassword,
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        hidePassword ? Icons.visibility_off : Icons.visibility,
+                        color: Colors.grey[600],
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          hidePassword = !hidePassword;
+                        });
+                      },
+                    ),
+                  ),
+
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () {},
+                      child: Text(
+                        "Forgot password?",
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.teal[700],
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  smallGap,
+
+                  MyButtonWidget(
+                    text: "Sign in",
+                    onPressed: () {
+                      FocusScope.of(context).unfocus();
+
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => DashboardPage(),
+                        ),
+                      );
+                    },
+                  ),
+
+                  bigGap,
+
+                  Divider(height: 1, color: Colors.grey[300]),
+
+                  smallGap,
+
+                  MyLinkWidget(
+                    text: "New to Suraksha Yatra?",
+                    buttonText: "Create account",
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => SignupPage(),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

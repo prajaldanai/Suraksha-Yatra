@@ -1,0 +1,185 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:suraksha_yatra/widgets/my_button_widget.dart';
+import 'package:suraksha_yatra/widgets/my_link_widget.dart';
+import 'package:suraksha_yatra/widgets/my_textformfield_widget.dart';
+
+class SignupPage extends StatefulWidget {
+  const SignupPage({super.key});
+
+  @override
+  State<SignupPage> createState() => _SignupPageState();
+}
+
+class _SignupPageState extends State<SignupPage> {
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
+
+  bool hidePassword = true;
+  bool hideConfirmPassword = true;
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final smallGap = SizedBox(height: 8);
+    final mediumGap = SizedBox(height: 16);
+    final bigGap = SizedBox(height: 24);
+
+    return Scaffold(
+      backgroundColor: Colors.grey[50],
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        scrolledUnderElevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.chevron_left, size: 32, color: Colors.teal[800]),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+        title: Text(
+          "Create an account",
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: Colors.black87,
+          ),
+        ),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Divider(height: 1, color: Colors.grey[300]),
+
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: 450),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          "Join the community",
+                          style: TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black87,
+                          ),
+                        ),
+
+                        smallGap,
+
+                        Text(
+                          "Share road conditions and help other travelers.",
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey[700],
+                          ),
+                        ),
+
+                        bigGap,
+
+                        MyTextFormFieldWidget(
+                          controller: nameController,
+                          labelText: "Full name",
+                          hintText: "Your full name",
+                          keyboardType: TextInputType.name,
+                        ),
+
+                        mediumGap,
+
+                        MyTextFormFieldWidget(
+                          controller: emailController,
+                          labelText: "Email address",
+                          hintText: "name@example.com",
+                          keyboardType: TextInputType.emailAddress,
+                        ),
+
+                        mediumGap,
+
+                        MyTextFormFieldWidget(
+                          controller: passwordController,
+                          labelText: "Password",
+                          hintText: "Create a password",
+                          keyboardType: TextInputType.visiblePassword,
+                          isObscure: hidePassword,
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              hidePassword
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                              color: Colors.grey[600],
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                hidePassword = !hidePassword;
+                              });
+                            },
+                          ),
+                        ),
+
+                        mediumGap,
+
+                        MyTextFormFieldWidget(
+                          controller: confirmPasswordController,
+                          labelText: "Confirm password",
+                          hintText: "Repeat your password",
+                          keyboardType: TextInputType.visiblePassword,
+                          isObscure: hideConfirmPassword,
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              hideConfirmPassword
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                              color: Colors.grey[600],
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                hideConfirmPassword = !hideConfirmPassword;
+                              });
+                            },
+                          ),
+                        ),
+
+                        bigGap,
+
+                        MyButtonWidget(
+                          text: "Create account",
+                          onPressed: () {
+                            FocusScope.of(context).unfocus();
+                            Navigator.pop(context);
+                          },
+                        ),
+
+                        smallGap,
+
+                        MyLinkWidget(
+                          text: "Already registered?",
+                          buttonText: "Sign in",
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
