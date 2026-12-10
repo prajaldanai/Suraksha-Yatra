@@ -111,7 +111,7 @@ void main() {
     expect(find.text('Plan your journey'), findsNothing);
   });
 
-  testWidgets('Login page validates fields and toggles password', (
+  testWidgets('Sign in opens the dashboard without requiring input', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(1080, 2400);
@@ -124,37 +124,63 @@ void main() {
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Email address'), findsOneWidget);
-    expect(find.text('Password'), findsOneWidget);
-    expect(find.text('Forgot password?'), findsOneWidget);
+    expect(find.text('Welcome back'), findsOneWidget);
 
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
-    expect(find.text('Please enter your email'), findsOneWidget);
-    expect(find.text('Please enter your password'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextFormField).first, 'abc');
-    await tester.tap(find.text('Sign in'));
-    await tester.pumpAndSettle();
-    expect(find.text('Please enter a valid email'), findsOneWidget);
-
-    await tester.enterText(
-      find.byType(TextFormField).first,
-      'user@example.com',
-    );
-    await tester.enterText(find.byType(TextFormField).last, 'secret123');
-    await tester.tap(find.text('Sign in'));
-    await tester.pumpAndSettle();
-    expect(find.text('Please enter a valid email'), findsNothing);
-    expect(find.text('Please enter your password'), findsNothing);
-
-    expect(find.byIcon(Icons.visibility_off), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.visibility_off));
-    await tester.pump();
-    expect(find.byIcon(Icons.visibility), findsOneWidget);
+    expect(find.text('Welcome to Suraksha Yatra'), findsOneWidget);
+    expect(find.text('Suraksha Yatra'), findsOneWidget);
+    expect(find.byIcon(Icons.arrow_back), findsOneWidget);
   });
 
-  testWidgets('Login and signup pages navigate to each other', (
+  testWidgets('Dashboard back arrow returns to login', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const SurakshaYatraApp());
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Welcome to Suraksha Yatra'), findsNothing);
+  });
+
+  testWidgets('Android back action returns to login from the dashboard', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const SurakshaYatraApp());
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome to Suraksha Yatra'), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Welcome to Suraksha Yatra'), findsNothing);
+  });
+
+  testWidgets('Login to signup navigation works both ways', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(1080, 2400);
@@ -167,19 +193,19 @@ void main() {
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('New to Suraksha Yatra?  Create account'));
+    await tester.tap(find.text('Create account'));
     await tester.pumpAndSettle();
     expect(find.text('Join the community'), findsOneWidget);
     expect(find.text('Welcome back'), findsNothing);
 
-    await tester.ensureVisible(find.text('Already registered? Sign in'));
+    await tester.ensureVisible(find.text('Sign in'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Already registered? Sign in'));
+    await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.text('Join the community'), findsNothing);
 
-    await tester.tap(find.text('New to Suraksha Yatra?  Create account'));
+    await tester.tap(find.text('Create account'));
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.chevron_left));
     await tester.pumpAndSettle();
@@ -187,7 +213,7 @@ void main() {
     expect(find.text('Join the community'), findsNothing);
   });
 
-  testWidgets('Signup page validates fields and password match', (
+  testWidgets('Create account returns to login without requiring input', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(1080, 3300);
@@ -199,7 +225,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('New to Suraksha Yatra?  Create account'));
+    await tester.tap(find.text('Create account'));
     await tester.pumpAndSettle();
 
     expect(find.text('Create an account'), findsOneWidget);
@@ -210,29 +236,107 @@ void main() {
 
     await tester.tap(find.text('Create account'));
     await tester.pumpAndSettle();
-    expect(find.text('Please enter your full name'), findsOneWidget);
-    expect(find.text('Please enter your email'), findsOneWidget);
-    expect(find.text('Please create a password'), findsOneWidget);
-    expect(find.text('Please repeat your password'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextFormField).at(0), 'Ram Sharma');
-    await tester.enterText(find.byType(TextFormField).at(1), 'ram@example.com');
-    await tester.enterText(find.byType(TextFormField).at(2), 'secret123');
-    await tester.enterText(find.byType(TextFormField).at(3), 'different');
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Join the community'), findsNothing);
+    expect(find.text('Welcome to Suraksha Yatra'), findsNothing);
+  });
+
+  testWidgets('Password visibility toggles work on login and signup', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 3300);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const SurakshaYatraApp());
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.visibility_off), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.visibility_off));
+    await tester.pump();
+    expect(find.byIcon(Icons.visibility), findsOneWidget);
+    expect(find.byIcon(Icons.visibility_off), findsNothing);
+
     await tester.tap(find.text('Create account'));
     await tester.pumpAndSettle();
-    expect(find.text('Passwords do not match'), findsOneWidget);
-
-    await tester.enterText(find.byType(TextFormField).at(3), 'secret123');
-    await tester.tap(find.text('Create account'));
-    await tester.pumpAndSettle();
-    expect(find.text('Passwords do not match'), findsNothing);
-    expect(find.text('Please enter your full name'), findsNothing);
 
     expect(find.byIcon(Icons.visibility_off), findsNWidgets(2));
     await tester.tap(find.byIcon(Icons.visibility_off).first);
     await tester.pump();
     expect(find.byIcon(Icons.visibility), findsOneWidget);
     expect(find.byIcon(Icons.visibility_off), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.visibility_off));
+    await tester.pump();
+    expect(find.byIcon(Icons.visibility), findsNWidgets(2));
+    expect(find.byIcon(Icons.visibility_off), findsNothing);
+  });
+
+  testWidgets('Information boxes and the app bar dot are removed', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 3300);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const SurakshaYatraApp());
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Your account role'), findsNothing);
+    expect(find.text('New to Suraksha Yatra?'), findsOneWidget);
+    expect(find.text('Create account'), findsOneWidget);
+
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Local User accounts'), findsNothing);
+    expect(tester.widget<AppBar>(find.byType(AppBar)).actions, isNull);
+    expect(find.text('Already registered?'), findsOneWidget);
+    expect(find.text('Sign in'), findsOneWidget);
+  });
+
+  testWidgets('Small screen with keyboard open scrolls to every button', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(960, 1440);
+    tester.view.devicePixelRatio = 3;
+    tester.view.viewInsets = const FakeViewPadding(bottom: 720);
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const SurakshaYatraApp());
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Create account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    await tester.ensureVisible(find.text('Create account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Create account'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome back'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome to Suraksha Yatra'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
