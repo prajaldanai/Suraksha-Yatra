@@ -277,6 +277,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Forgot your password?'), findsOneWidget);
+    expect(find.textContaining('Check your inbox'), findsNothing);
 
     // small phone with the keyboard open
     tester.view.physicalSize = const Size(960, 1440);

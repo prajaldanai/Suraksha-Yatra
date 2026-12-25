@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:suraksha_yatra/colors/app_colors.dart';
 import 'package:suraksha_yatra/pages/dashboard_page.dart';
 import 'package:suraksha_yatra/pages/forgot_password_page.dart';
 import 'package:suraksha_yatra/pages/signup_page.dart';
-import 'package:suraksha_yatra/widgets/my_button_widget.dart';
 import 'package:suraksha_yatra/widgets/my_textformfield_widget.dart';
 
 class LoginPage extends StatefulWidget {
@@ -55,7 +55,7 @@ class _LoginPageState extends State<LoginPage> {
                           "SY",
                           style: TextStyle(
                             fontSize: 30,
-                            fontWeight: FontWeight.bold,
+                            fontFamily: 'Open Sans Bold',
                             color: Colors.teal[800],
                           ),
                         ),
@@ -70,7 +70,7 @@ class _LoginPageState extends State<LoginPage> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 28,
-                      fontWeight: FontWeight.bold,
+                      fontFamily: 'Open Sans Bold',
                       color: Colors.black87,
                     ),
                   ),
@@ -129,8 +129,8 @@ class _LoginPageState extends State<LoginPage> {
                         "Forgot password?",
                         style: TextStyle(
                           fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.teal[700],
+                          fontFamily: 'Open Sans Bold',
+                          color: AppColors.primary,
                         ),
                       ),
                     ),
@@ -138,18 +138,27 @@ class _LoginPageState extends State<LoginPage> {
 
                   smallGap,
 
-                  MyButtonWidget(
-                    text: "Sign in",
-                    onPressed: () {
-                      FocusScope.of(context).unfocus();
+                  SizedBox(
+                    height: 50,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        FocusScope.of(context).unfocus();
 
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => DashboardPage(),
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => DashboardPage(),
+                          ),
+                        );
+                      },
+                      child: Text(
+                        "Sign in",
+                        style: TextStyle(
+                          fontFamily: 'Open Sans Bold',
+                          fontSize: 16,
                         ),
-                      );
-                    },
+                      ),
+                    ),
                   ),
 
                   bigGap,
@@ -179,8 +188,8 @@ class _LoginPageState extends State<LoginPage> {
                           "Create account",
                           style: TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.teal[700],
+                            fontFamily: 'Open Sans Bold',
+                            color: AppColors.primary,
                           ),
                         ),
                       ),

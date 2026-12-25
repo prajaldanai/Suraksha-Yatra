@@ -82,33 +82,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                         "Send reset link",
                         style: TextStyle(
                           fontFamily: 'Open Sans Bold',
-                          fontSize: 14,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  SizedBox(height: 40),
-
-                  // information box with a blue line on the left
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Container(
-                      padding: EdgeInsets.fromLTRB(14, 12, 14, 24),
-                      decoration: BoxDecoration(
-                        color: AppColors.secondary.withValues(alpha: 0.08),
-                        border: Border(
-                          left: BorderSide(
-                            color: AppColors.secondary,
-                            width: 4,
-                          ),
-                        ),
-                      ),
-                      child: Text(
-                        "Check your inbox for a reset message after submission.",
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: AppColors.secondary,
+                          fontSize: 16,
                         ),
                       ),
                     ),

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:suraksha_yatra/widgets/my_button_widget.dart';
+import 'package:suraksha_yatra/colors/app_colors.dart';
 import 'package:suraksha_yatra/widgets/my_textformfield_widget.dart';
 
 class SignupPage extends StatefulWidget {
@@ -40,7 +40,7 @@ class _SignupPageState extends State<SignupPage> {
         backgroundColor: Colors.white,
         scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.chevron_left, size: 32, color: Colors.teal[800]),
+          icon: Icon(Icons.chevron_left, size: 32),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -49,7 +49,7 @@ class _SignupPageState extends State<SignupPage> {
           "Create an account",
           style: TextStyle(
             fontSize: 18,
-            fontWeight: FontWeight.w600,
+            fontFamily: 'Open Sans Bold',
             color: Colors.black87,
           ),
         ),
@@ -72,7 +72,7 @@ class _SignupPageState extends State<SignupPage> {
                           "Join the community",
                           style: TextStyle(
                             fontSize: 28,
-                            fontWeight: FontWeight.bold,
+                            fontFamily: 'Open Sans Bold',
                             color: Colors.black87,
                           ),
                         ),
@@ -153,12 +153,21 @@ class _SignupPageState extends State<SignupPage> {
 
                         bigGap,
 
-                        MyButtonWidget(
-                          text: "Create account",
-                          onPressed: () {
-                            FocusScope.of(context).unfocus();
-                            Navigator.pop(context);
-                          },
+                        SizedBox(
+                          height: 50,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              FocusScope.of(context).unfocus();
+                              Navigator.pop(context);
+                            },
+                            child: Text(
+                              "Create account",
+                              style: TextStyle(
+                                fontFamily: 'Open Sans Bold',
+                                fontSize: 16,
+                              ),
+                            ),
+                          ),
                         ),
 
                         smallGap,
@@ -182,8 +191,8 @@ class _SignupPageState extends State<SignupPage> {
                                 "Sign in",
                                 style: TextStyle(
                                   fontSize: 13,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.teal[700],
+                                  fontFamily: 'Open Sans Bold',
+                                  color: AppColors.primary,
                                 ),
                               ),
                             ),
