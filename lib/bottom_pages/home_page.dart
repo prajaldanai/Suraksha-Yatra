@@ -1,10 +1,10 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
-class MyWidget extends StatelessWidget {
-  const new({super.key});
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Center(child: Text("Home Page"));
   }
 }

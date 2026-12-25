@@ -129,7 +129,7 @@ void main() {
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome to Suraksha Yatra'), findsOneWidget);
+    expect(find.text('Home Page'), findsOneWidget);
     expect(find.text('Suraksha Yatra'), findsOneWidget);
     expect(find.byIcon(Icons.arrow_back), findsOneWidget);
   });
@@ -153,7 +153,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Welcome to Suraksha Yatra'), findsNothing);
+    expect(find.text('Home Page'), findsNothing);
   });
 
   testWidgets('Android back action returns to login from the dashboard', (
@@ -171,15 +171,50 @@ void main() {
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome to Suraksha Yatra'), findsOneWidget);
+    expect(find.text('Home Page'), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Welcome to Suraksha Yatra'), findsNothing);
+    expect(find.text('Home Page'), findsNothing);
   });
 
+  testWidgets('Bottom navigation shows the selected page', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const SurakshaYatraApp());
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Home Page'), findsOneWidget);
+
+    final tabs = {
+      'Journey': 'Journey Page',
+      'Report': 'Report Page',
+      'My Reports': 'My Reports Page',
+      'Profile': 'Profile Page',
+      'Map': 'Home Page',
+    };
+
+    for (final tab in tabs.entries) {
+      await tester.tap(find.text(tab.key));
+      await tester.pumpAndSettle();
+      expect(find.text(tab.value), findsOneWidget);
+    }
+
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome back'), findsOneWidget);
+  });
   testWidgets('Login to signup navigation works both ways', (
     WidgetTester tester,
   ) async {
@@ -239,7 +274,7 @@ void main() {
 
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.text('Join the community'), findsNothing);
-    expect(find.text('Welcome to Suraksha Yatra'), findsNothing);
+    expect(find.text('Home Page'), findsNothing);
   });
 
   testWidgets('Password visibility toggles work on login and signup', (
@@ -336,7 +371,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to Suraksha Yatra'), findsOneWidget);
+    expect(find.text('Home Page'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
