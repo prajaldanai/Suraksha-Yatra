@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:suraksha_yatra/pages/dashboard_page.dart';
+import 'package:suraksha_yatra/pages/forgot_password_page.dart';
 import 'package:suraksha_yatra/pages/signup_page.dart';
 import 'package:suraksha_yatra/widgets/my_button_widget.dart';
 import 'package:suraksha_yatra/widgets/my_textformfield_widget.dart';
@@ -116,7 +117,14 @@ class _LoginPageState extends State<LoginPage> {
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ForgotPasswordPage(),
+                          ),
+                        );
+                      },
                       child: Text(
                         "Forgot password?",
                         style: TextStyle(

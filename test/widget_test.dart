@@ -261,6 +261,42 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
+  testWidgets('Forgot password opens and returns to login', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const SurakshaYatraApp());
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Forgot password?'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Forgot your password?'), findsOneWidget);
+
+    // small phone with the keyboard open
+    tester.view.physicalSize = const Size(960, 1440);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 720);
+    await tester.enterText(find.byType(TextFormField), 'you@example.com');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Send reset link'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Send reset link'));
+    await tester.pumpAndSettle();
+
+    // the button is a placeholder, so the page stays open
+    expect(find.text('Forgot your password?'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byIcon(Icons.chevron_left));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Forgot your password?'), findsNothing);
+  });
   testWidgets('Login to signup navigation works both ways', (
     WidgetTester tester,
   ) async {
