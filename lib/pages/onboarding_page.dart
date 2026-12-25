@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:suraksha_yatra/colors/app_colors.dart';
 import 'package:suraksha_yatra/pages/login_page.dart';
 import 'package:suraksha_yatra/pages/onboarding_page1.dart';
 import 'package:suraksha_yatra/pages/onboarding_page2.dart';
@@ -27,7 +28,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
       body: SafeArea(
         child: Column(
           children: [
@@ -47,8 +47,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       "Skip",
                       style: TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.teal[700],
+                        fontFamily: 'Open Sans Bold',
+                        color: AppColors.primary,
                       ),
                     ),
                   ),
@@ -86,8 +86,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             height: 8,
                             decoration: BoxDecoration(
                               color: currentPage == 0
-                                  ? Colors.teal[700]
-                                  : Colors.grey,
+                                  ? AppColors.primary
+                                  : AppColors.textSecondary,
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),
@@ -97,8 +97,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             height: 8,
                             decoration: BoxDecoration(
                               color: currentPage == 1
-                                  ? Colors.teal[700]
-                                  : Colors.grey,
+                                  ? AppColors.primary
+                                  : AppColors.textSecondary,
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),
@@ -108,8 +108,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             height: 8,
                             decoration: BoxDecoration(
                               color: currentPage == 2
-                                  ? Colors.teal[700]
-                                  : Colors.grey,
+                                  ? AppColors.primary
+                                  : AppColors.textSecondary,
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),

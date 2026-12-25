@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:suraksha_yatra/colors/app_colors.dart';
 
 class MyTextFormFieldWidget extends StatelessWidget {
   const MyTextFormFieldWidget({
@@ -26,9 +27,9 @@ class MyTextFormFieldWidget extends StatelessWidget {
         Text(
           labelText,
           style: TextStyle(
+            fontFamily: 'Open Sans Bold',
             fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            color: AppColors.textPrimary,
           ),
         ),
         SizedBox(height: 8),
@@ -36,26 +37,40 @@ class MyTextFormFieldWidget extends StatelessWidget {
           controller: controller,
           obscureText: isObscure,
           keyboardType: keyboardType,
+          style: TextStyle(
+            fontFamily: 'Open Sans Regular',
+            color: AppColors.textPrimary,
+          ),
           decoration: InputDecoration(
             hintText: hintText,
             hintStyle: TextStyle(
+              fontFamily: 'Open Sans Regular',
               fontSize: 14,
-              color: Colors.grey[600],
+              color: AppColors.textSecondary,
             ),
             filled: true,
-            fillColor: Colors.white,
+            fillColor: AppColors.surface,
             suffixIcon: suffixIcon,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Colors.grey[300]!),
+              borderSide: BorderSide(color: AppColors.inputBorder),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Colors.grey[300]!),
+              borderSide: BorderSide(color: AppColors.inputBorder),
+            ),
+            errorStyle: TextStyle(color: AppColors.error),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: AppColors.error),
+            ),
+            focusedErrorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: AppColors.error, width: 1.5),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Colors.teal[700]!, width: 1.5),
+              borderSide: BorderSide(color: AppColors.primary, width: 1.5),
             ),
           ),
         ),

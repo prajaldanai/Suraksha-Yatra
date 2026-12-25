@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:suraksha_yatra/colors/app_colors.dart';
+import 'package:suraksha_yatra/widgets/my_button_widget.dart';
 import 'package:suraksha_yatra/widgets/my_textformfield_widget.dart';
 
 class SignupPage extends StatefulWidget {
@@ -35,9 +36,7 @@ class _SignupPageState extends State<SignupPage> {
     final bigGap = SizedBox(height: 24);
 
     return Scaffold(
-      backgroundColor: Colors.grey[50],
       appBar: AppBar(
-        backgroundColor: Colors.white,
         scrolledUnderElevation: 0,
         leading: IconButton(
           icon: Icon(Icons.chevron_left, size: 32),
@@ -45,19 +44,12 @@ class _SignupPageState extends State<SignupPage> {
             Navigator.pop(context);
           },
         ),
-        title: Text(
-          "Create an account",
-          style: TextStyle(
-            fontSize: 18,
-            fontFamily: 'Open Sans Bold',
-            color: Colors.black87,
-          ),
-        ),
+        title: Text("Create an account"),
       ),
       body: SafeArea(
         child: Column(
           children: [
-            Divider(height: 1, color: Colors.grey[300]),
+            Divider(height: 1, color: AppColors.inputBorder),
 
             Expanded(
               child: Center(
@@ -73,7 +65,7 @@ class _SignupPageState extends State<SignupPage> {
                           style: TextStyle(
                             fontSize: 28,
                             fontFamily: 'Open Sans Bold',
-                            color: Colors.black87,
+                            color: AppColors.textPrimary,
                           ),
                         ),
 
@@ -83,7 +75,7 @@ class _SignupPageState extends State<SignupPage> {
                           "Share road conditions and help other travelers.",
                           style: TextStyle(
                             fontSize: 14,
-                            color: Colors.grey[700],
+                            color: AppColors.textSecondary,
                           ),
                         ),
 
@@ -118,7 +110,7 @@ class _SignupPageState extends State<SignupPage> {
                               hidePassword
                                   ? Icons.visibility_off
                                   : Icons.visibility,
-                              color: Colors.grey[600],
+                              color: AppColors.textSecondary,
                             ),
                             onPressed: () {
                               setState(() {
@@ -141,7 +133,7 @@ class _SignupPageState extends State<SignupPage> {
                               hideConfirmPassword
                                   ? Icons.visibility_off
                                   : Icons.visibility,
-                              color: Colors.grey[600],
+                              color: AppColors.textSecondary,
                             ),
                             onPressed: () {
                               setState(() {
@@ -153,21 +145,12 @@ class _SignupPageState extends State<SignupPage> {
 
                         bigGap,
 
-                        SizedBox(
-                          height: 50,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              FocusScope.of(context).unfocus();
-                              Navigator.pop(context);
-                            },
-                            child: Text(
-                              "Create account",
-                              style: TextStyle(
-                                fontFamily: 'Open Sans Bold',
-                                fontSize: 16,
-                              ),
-                            ),
-                          ),
+                        MyButtonWidget(
+                          text: "Create account",
+                          onPressed: () {
+                            FocusScope.of(context).unfocus();
+                            Navigator.pop(context);
+                          },
                         ),
 
                         smallGap,
@@ -180,7 +163,7 @@ class _SignupPageState extends State<SignupPage> {
                               "Already registered?",
                               style: TextStyle(
                                 fontSize: 13,
-                                color: Colors.grey[700],
+                                color: AppColors.textSecondary,
                               ),
                             ),
                             TextButton(
