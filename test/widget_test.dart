@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:suraksha_yatra/app.dart';
+import 'package:suraksha_yatra/colors/app_colors.dart';
 
 void main() {
   testWidgets('Splash screen opens onboarding after 3 seconds', (
@@ -129,9 +130,10 @@ void main() {
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Home Page'), findsOneWidget);
-    expect(find.text('Suraksha Yatra'), findsOneWidget);
-    expect(find.byIcon(Icons.arrow_back), findsOneWidget);
+    expect(find.text('Search roads or places'), findsOneWidget);
+    expect(find.text('SURAKSHA YATRA'), findsOneWidget);
+    expect(find.text('Explore map'), findsOneWidget);
+    expect(find.byIcon(Icons.chevron_left), findsOneWidget);
   });
 
   testWidgets('Dashboard back arrow returns to login', (
@@ -149,11 +151,11 @@ void main() {
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.tap(find.byIcon(Icons.chevron_left));
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Home Page'), findsNothing);
+    expect(find.text('Search roads or places'), findsNothing);
   });
 
   testWidgets('Android back action returns to login from the dashboard', (
@@ -171,13 +173,13 @@ void main() {
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Home Page'), findsOneWidget);
+    expect(find.text('Search roads or places'), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Home Page'), findsNothing);
+    expect(find.text('Search roads or places'), findsNothing);
   });
 
   testWidgets('Bottom navigation shows the selected page', (
@@ -195,14 +197,14 @@ void main() {
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Home Page'), findsOneWidget);
+    expect(find.text('Search roads or places'), findsOneWidget);
 
     final tabs = {
       'Journey': 'Journey Page',
       'Report': 'Report Page',
       'My Reports': 'My Reports Page',
       'Profile': 'Profile Page',
-      'Map': 'Home Page',
+      'Map': 'Search roads or places',
     };
 
     for (final tab in tabs.entries) {
@@ -211,9 +213,53 @@ void main() {
       expect(find.text(tab.value), findsOneWidget);
     }
 
-    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.tap(find.byIcon(Icons.chevron_left));
     await tester.pumpAndSettle();
     expect(find.text('Welcome back'), findsOneWidget);
+  });
+  testWidgets('Dashboard search accepts text and filters can be selected', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const SurakshaYatraApp());
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+
+    Color? filterColor(String label) {
+      final button = tester.widget<TextButton>(
+        find.widgetWithText(TextButton, label),
+      );
+      return button.style!.backgroundColor!.resolve({});
+    }
+
+    expect(filterColor('All incidents'), AppColors.selectedNavBackground);
+    expect(filterColor('Landslides'), AppColors.inputBorder);
+
+    await tester.tap(find.text('Landslides'));
+    await tester.pump();
+    expect(filterColor('Landslides'), AppColors.selectedNavBackground);
+    expect(filterColor('All incidents'), AppColors.inputBorder);
+
+    // small phone with the keyboard open
+    tester.view.physicalSize = const Size(960, 1440);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 720);
+    await tester.enterText(find.byType(TextFormField), 'Mugling');
+    await tester.pumpAndSettle();
+    expect(find.text('Mugling'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // tablet
+    tester.view.viewInsets = FakeViewPadding.zero;
+    tester.view.physicalSize = const Size(2400, 3840);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
   testWidgets('Login to signup navigation works both ways', (
     WidgetTester tester,
@@ -274,7 +320,7 @@ void main() {
 
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.text('Join the community'), findsNothing);
-    expect(find.text('Home Page'), findsNothing);
+    expect(find.text('Search roads or places'), findsNothing);
   });
 
   testWidgets('Password visibility toggles work on login and signup', (
@@ -371,7 +417,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
-    expect(find.text('Home Page'), findsOneWidget);
+    expect(find.text('Search roads or places'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

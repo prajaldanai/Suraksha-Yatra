@@ -28,22 +28,38 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
       appBar: AppBar(
-        backgroundColor: Colors.teal[700],
+        toolbarHeight: 64,
+        titleSpacing: 0,
+        scrolledUnderElevation: 0,
+        // thin line below the header
+        shape: Border(bottom: BorderSide(color: AppColors.inputBorder)),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.white),
+          icon: Icon(Icons.chevron_left, size: 32),
           onPressed: () {
             Navigator.pop(context);
           },
         ),
-        title: Text(
-          "Suraksha Yatra",
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
-            color: Colors.white,
-          ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "SURAKSHA YATRA",
+              style: TextStyle(
+                fontFamily: 'Open Sans Bold',
+                fontSize: 10,
+                color: AppColors.primaryDark,
+              ),
+            ),
+            Text(
+              "Explore map",
+              style: TextStyle(
+                fontFamily: 'Open Sans Bold',
+                fontSize: 20,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ],
         ),
       ),
       body: lstBottomScreen[_selectedIndex],
