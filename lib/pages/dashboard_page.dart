@@ -5,6 +5,7 @@ import 'package:suraksha_yatra/bottom_pages/my_reports_page.dart';
 import 'package:suraksha_yatra/bottom_pages/profile_page.dart';
 import 'package:suraksha_yatra/bottom_pages/report_page.dart';
 import 'package:suraksha_yatra/colors/app_colors.dart';
+import 'package:suraksha_yatra/pages/notification_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -16,22 +17,25 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> {
   int _selectedIndex = 0;
 
-  // one page for each bottom navigation tab
-  List<Widget> lstBottomScreen = [
-    HomePage(),
-    JourneyPage(),
-    ReportPage(),
-    MyReportsPage(),
-    ProfilePage(),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    // one page for each bottom navigation tab
+    List<Widget> lstBottomScreen = [
+      HomePage(
+        onReportPressed: () {
+          setState(() {
+            _selectedIndex = 2; // Report tab
+          });
+        },
+      ),
+      JourneyPage(),
+      ReportPage(),
+      MyReportsPage(),
+      ProfilePage(),
+    ];
+
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: 64,
-        titleSpacing: 0,
-        scrolledUnderElevation: 0,
         // thin line below the header
         shape: Border(bottom: BorderSide(color: AppColors.inputBorder)),
         leading: IconButton(
@@ -40,27 +44,19 @@ class _DashboardPageState extends State<DashboardPage> {
             Navigator.pop(context);
           },
         ),
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "SURAKSHA YATRA",
-              style: TextStyle(
-                fontFamily: 'Open Sans Bold',
-                fontSize: 10,
-                color: AppColors.primaryDark,
-              ),
-            ),
-            Text(
-              "Explore map",
-              style: TextStyle(
-                fontFamily: 'Open Sans Bold',
-                fontSize: 20,
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ],
-        ),
+        title: Text("Suraksha Yatra"),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.notifications_none, color: AppColors.primary),
+            tooltip: "Notifications",
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => NotificationPage()),
+              );
+            },
+          ),
+        ],
       ),
       body: lstBottomScreen[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(

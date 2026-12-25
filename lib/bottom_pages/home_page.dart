@@ -1,120 +1,87 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:suraksha_yatra/colors/app_colors.dart';
+ import 'package:suraksha_yatra/models/incident_model.dart';
+import 'package:suraksha_yatra/widgets/my_button_widget.dart';
 
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+class HomePage extends StatelessWidget {
+  const HomePage({super.key, required this.onReportPressed});
 
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  String selectedFilter = "All incidents";
+  // tells the dashboard to open the Report tab
+  final VoidCallback onReportPressed;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
-      color: AppColors.mapBackground,
-      child: SafeArea(
-        // scrolling prevents overflow when the keyboard is open
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // search bar
-              TextFormField(
-                style: TextStyle(fontSize: 13, color: AppColors.textPrimary),
-                textInputAction: TextInputAction.search,
-                decoration: InputDecoration(
-                  hintText: "Search roads or places",
-                  hintStyle: TextStyle(
-                    fontSize: 13,
-                    color: AppColors.textSecondary,
-                  ),
-                  prefixIcon: Icon(
-                    Icons.search,
-                    color: AppColors.textSecondary,
-                  ),
-                  filled: true,
-                  fillColor: AppColors.surface,
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(13),
-                    borderSide: BorderSide(color: AppColors.inputBorder),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(13),
-                    borderSide: BorderSide(color: AppColors.primary),
-                  ),
-                ),
-              ),
+    // dummy data, not real road conditions
+    final List<IncidentModel> lstIncidents = [
+      IncidentModel(
+        title: "Landslide near Mugling",
+        type: "Landslide",
+        location: "Mugling",
+        description: "Sample: soil and rocks are covering one lane.",
+        status: "Active",
+        verification: "Verified",
+      ),
+      IncidentModel(
+        title: "Road obstruction at Kurintar",
+        type: "Road obstruction",
+        location: "Kurintar",
+        description: "Sample: a fallen tree is slowing traffic.",
+        status: "Reported",
+        verification: "Unverified",
+      ),
+      IncidentModel(
+        title: "Road blockage on Prithvi Highway",
+        type: "Road blockage",
+        location: "Prithvi Highway",
+        description: "Sample: an earlier blockage has been cleared.",
+        status: "Resolved",
+        verification: "Verified",
+      ),
+    ];
 
-              SizedBox(height: 4),
-
-              // incident filters, Wrap moves a button down on narrow screens
-              Wrap(
-                spacing: 6,
-                children: [
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      backgroundColor: selectedFilter == "All incidents"
-                          ? AppColors.selectedNavBackground
-                          : AppColors.inputBorder,
-                      foregroundColor: selectedFilter == "All incidents"
-                          ? AppColors.primaryDark
-                          : AppColors.textSecondary,
-                      textStyle: TextStyle(
-                        fontFamily: 'Open Sans Bold',
-                        fontSize: 10,
-                      ),
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        selectedFilter = "All incidents";
-                      });
-                    },
-                    child: Text("All incidents"),
-                  ),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      backgroundColor: selectedFilter == "Landslides"
-                          ? AppColors.selectedNavBackground
-                          : AppColors.inputBorder,
-                      foregroundColor: selectedFilter == "Landslides"
-                          ? AppColors.primaryDark
-                          : AppColors.textSecondary,
-                      textStyle: TextStyle(
-                        fontFamily: 'Open Sans Bold',
-                        fontSize: 10,
-                      ),
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        selectedFilter = "Landslides";
-                      });
-                    },
-                    child: Text("Landslides"),
-                  ),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      backgroundColor: AppColors.inputBorder,
-                      foregroundColor: AppColors.textSecondary,
-                      textStyle: TextStyle(
-                        fontFamily: 'Open Sans Bold',
-                        fontSize: 10,
-                      ),
-                    ),
-                    onPressed: () {},
-                    child: Text("Filters"),
-                  ),
-                ],
-              ),
-            ],
+    return ListView(
+      padding: EdgeInsets.all(16),
+      children: [
+        Text(
+          "Road incidents",
+          style: TextStyle(
+            fontFamily: 'Open Sans Bold',
+            fontSize: 22,
+            color: AppColors.textPrimary,
           ),
         ),
-      ),
+        Text(
+          "Sample road reports",
+          style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+        ),
+
+        SizedBox(height: 16),
+
+        // one card for each incident
+        for (final incident in lstIncidents)
+          Card(
+            color: AppColors.surface,
+            child: ListTile(
+              leading: Icon(Icons.warning_amber, color: AppColors.primary),
+              title: Text(
+                incident.title,
+                style: TextStyle(
+                  fontFamily: 'Open Sans Bold',
+                  fontSize: 14,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+              subtitle: Text(
+                "${incident.location}\nStatus: ${incident.status}",
+                style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+              ),
+            ),
+          ),
+
+        SizedBox(height: 16),
+
+        MyButtonWidget(text: "+ Report incident", onPressed: onReportPressed),
+      ],
     );
   }
 }
