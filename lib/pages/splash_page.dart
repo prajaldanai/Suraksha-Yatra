@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:suraksha_yatra/colors/app_colors.dart';
 import 'package:suraksha_yatra/pages/onboarding_page.dart';
 
 class SplashPage extends StatefulWidget {
@@ -12,16 +13,13 @@ class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     super.initState();
-    
 
     Future.delayed(Duration(seconds: 3), () {
       if (!mounted) return;
 
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (context) => OnboardingPage(),
-        ),
+        MaterialPageRoute(builder: (context) => OnboardingPage()),
       );
     });
   }
@@ -32,7 +30,6 @@ class _SplashPageState extends State<SplashPage> {
     final bigGap = SizedBox(height: 32);
 
     return Scaffold(
-      backgroundColor: Colors.grey[50],
       body: SafeArea(
         child: Column(
           children: [
@@ -45,7 +42,7 @@ class _SplashPageState extends State<SplashPage> {
                         width: 200,
                         height: 200,
                         decoration: BoxDecoration(
-                          color: Colors.teal[50],
+                          color: AppColors.selectedNavBackground,
                           shape: BoxShape.circle,
                         ),
                         child: Center(
@@ -53,7 +50,7 @@ class _SplashPageState extends State<SplashPage> {
                             width: 88,
                             height: 88,
                             decoration: BoxDecoration(
-                              color: Colors.teal[700],
+                              color: AppColors.primary,
                               shape: BoxShape.circle,
                             ),
                             child: Center(
@@ -61,8 +58,8 @@ class _SplashPageState extends State<SplashPage> {
                                 "S",
                                 style: TextStyle(
                                   fontSize: 48,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white,
+                                  fontFamily: 'Open Sans Bold',
+                                  color: AppColors.surface,
                                 ),
                               ),
                             ),
@@ -77,8 +74,8 @@ class _SplashPageState extends State<SplashPage> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 30,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                          fontFamily: 'Open Sans Bold',
+                          color: AppColors.textPrimary,
                         ),
                       ),
 
@@ -90,7 +87,7 @@ class _SplashPageState extends State<SplashPage> {
                           vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.teal[50],
+                          color: AppColors.selectedNavBackground,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -98,8 +95,8 @@ class _SplashPageState extends State<SplashPage> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.teal[800],
+                            fontFamily: 'Open Sans Bold',
+                            color: AppColors.primaryDark,
                           ),
                         ),
                       ),
@@ -116,7 +113,7 @@ class _SplashPageState extends State<SplashPage> {
                 height: 28,
                 child: CircularProgressIndicator(
                   strokeWidth: 3,
-                  color: Colors.teal[700],
+                  color: AppColors.primary,
                 ),
               ),
             ),

@@ -15,21 +15,13 @@ class MyButtonWidget extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       height: 50,
+      // colors and rounded corners come from the application theme
       child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.teal[700],
-          foregroundColor: Colors.white,
-          elevation: 0,
-          textStyle: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
         onPressed: onPressed,
-        child: Text(text),
+        child: Text(
+          text,
+          style: TextStyle(fontFamily: 'Open Sans Bold', fontSize: 16),
+        ),
       ),
     );
   }

@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:suraksha_yatra/pages/dashboard_page.dart';
-import 'package:suraksha_yatra/pages/signup_page.dart';
+import 'package:suraksha_yatra/colors/app_colors.dart';
 import 'package:suraksha_yatra/widgets/my_button_widget.dart';
+import 'package:suraksha_yatra/pages/dashboard_page.dart';
+import 'package:suraksha_yatra/pages/forgot_password_page.dart';
+import 'package:suraksha_yatra/pages/signup_page.dart';
 import 'package:suraksha_yatra/widgets/my_textformfield_widget.dart';
 
 class LoginPage extends StatefulWidget {
@@ -31,7 +33,6 @@ class _LoginPageState extends State<LoginPage> {
     final bigGap = SizedBox(height: 24);
 
     return Scaffold(
-      backgroundColor: Colors.grey[50],
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -46,7 +47,7 @@ class _LoginPageState extends State<LoginPage> {
                       width: 83,
                       height: 83,
                       decoration: BoxDecoration(
-                        color: Colors.teal[50],
+                        color: AppColors.selectedNavBackground,
                         shape: BoxShape.circle,
                       ),
                       child: Center(
@@ -54,8 +55,8 @@ class _LoginPageState extends State<LoginPage> {
                           "SY",
                           style: TextStyle(
                             fontSize: 30,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.teal[800],
+                            fontFamily: 'Open Sans Bold',
+                            color: AppColors.primaryDark,
                           ),
                         ),
                       ),
@@ -69,8 +70,8 @@ class _LoginPageState extends State<LoginPage> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
+                      fontFamily: 'Open Sans Bold',
+                      color: AppColors.textPrimary,
                     ),
                   ),
 
@@ -79,7 +80,10 @@ class _LoginPageState extends State<LoginPage> {
                   Text(
                     "Sign in to view and share road updates",
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 14, color: Colors.grey[700]),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
 
                   bigGap,
@@ -102,7 +106,7 @@ class _LoginPageState extends State<LoginPage> {
                     suffixIcon: IconButton(
                       icon: Icon(
                         hidePassword ? Icons.visibility_off : Icons.visibility,
-                        color: Colors.grey[600],
+                        color: AppColors.textSecondary,
                       ),
                       onPressed: () {
                         //hide password of the login page
@@ -116,13 +120,20 @@ class _LoginPageState extends State<LoginPage> {
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ForgotPasswordPage(),
+                          ),
+                        );
+                      },
                       child: Text(
                         "Forgot password?",
                         style: TextStyle(
                           fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.teal[700],
+                          fontFamily: 'Open Sans Bold',
+                          color: AppColors.primary,
                         ),
                       ),
                     ),
@@ -146,7 +157,7 @@ class _LoginPageState extends State<LoginPage> {
 
                   bigGap,
 
-                  Divider(height: 1, color: Colors.grey[300]),
+                  Divider(height: 1, color: AppColors.inputBorder),
 
                   smallGap,
 
@@ -156,7 +167,10 @@ class _LoginPageState extends State<LoginPage> {
                     children: [
                       Text(
                         "New to Suraksha Yatra?",
-                        style: TextStyle(fontSize: 13, color: Colors.grey[700]),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                       TextButton(
                         onPressed: () {
@@ -171,8 +185,8 @@ class _LoginPageState extends State<LoginPage> {
                           "Create account",
                           style: TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.teal[700],
+                            fontFamily: 'Open Sans Bold',
+                            color: AppColors.primary,
                           ),
                         ),
                       ),

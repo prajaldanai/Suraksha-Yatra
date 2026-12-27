@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:suraksha_yatra/colors/app_colors.dart';
 
 class MyOnboardingWidget extends StatelessWidget {
   const MyOnboardingWidget({
@@ -21,10 +22,7 @@ class MyOnboardingWidget extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(20),
-              child: Image.asset(
-                imagePath,
-                width: double.infinity,
-              ),
+              child: Image.asset(imagePath, width: double.infinity),
             ),
             SizedBox(height: 24),
             Text(
@@ -32,18 +30,15 @@ class MyOnboardingWidget extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
+                fontFamily: 'Open Sans Bold',
+                color: AppColors.textPrimary,
               ),
             ),
             SizedBox(height: 12),
             Text(
               description,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.grey[700],
-              ),
+              style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
             ),
           ],
         ),
